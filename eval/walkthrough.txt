@@ -1,0 +1,20 @@
+# One command per turn. Starting with 5 coins, selling the coin purse funds
+# the iron key and matches. The brass key opens the optional library door.
+take the old coin purse
+go up
+take the brass key
+go north
+go west
+use the brass key on the north door
+go north
+go south
+go east
+go east
+sell the old coin purse
+buy the iron key
+buy the matches
+go west
+use the iron key on the upstairs door
+go up
+go up
+use the matches on the beacon
