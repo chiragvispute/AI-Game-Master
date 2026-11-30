@@ -1,0 +1,72 @@
+rooms:
+  cellar:
+    name: Sooty Cellar
+    description: A cool cellar with a narrow stair climbing to the kitchen.
+    exits: { up: kitchen }
+    items: [oil_lamp, rope, coinpurse]
+  kitchen:
+    name: Hearth Kitchen
+    description: A warm kitchen with a north door to the old hall.
+    exits: { down: cellar, north: hall }
+    items: [bread, brass_key]
+  hall:
+    name: Echo Hall
+    description: A quiet hall connects the shop, greenhouse, and tower stair.
+    exits: { south: kitchen, east: shop, west: greenhouse, up: tower_stairs }
+    locked: { up: iron_key }
+    items: [old_clock, brass_lantern]
+  shop:
+    name: Marlo's Nook
+    description: A tidy little shop filled with useful odds and ends.
+    exits: { west: hall }
+    items: []
+  greenhouse:
+    name: Glasshouse
+    description: Ferns and herbs crowd a sunlit glass room.
+    exits: { east: hall, north: library }
+    locked: { north: brass_key }
+    items: [mint_bundle]
+  library:
+    name: Map Room
+    description: Maps and journals rest on shelves beneath a round window.
+    exits: { south: greenhouse }
+    locked: { south: brass_key }
+    items: [old_map, travel_journal]
+  tower_stairs:
+    name: Windy Stair
+    description: The high stair sways gently in the wind.
+    exits: { down: hall, up: lantern_room }
+    items: []
+    health_drain: 1
+  lantern_room:
+    name: Beacon Loft
+    description: A quiet loft holds an unlit beacon beneath a glass roof.
+    exits: { down: tower_stairs }
+    items: []
+
+items:
+  oil_lamp: { name: oil lamp, portable: true, value: 3 }
+  rope: { name: coil of rope, portable: true, value: 4 }
+  coinpurse: { name: old coin purse, portable: true, value: 6 }
+  bread: { name: oat bread, portable: true, value: 2 }
+  brass_key: { name: brass key, portable: true, value: 1 }
+  old_clock: { name: tall grandfather clock, portable: false, value: 0 }
+  brass_lantern: { name: brass lantern, portable: true, value: 5 }
+  mint_bundle: { name: mint bundle, portable: true, value: 2 }
+  old_map: { name: old map, portable: true, value: 3 }
+  travel_journal: { name: travel journal, portable: true, value: 4 }
+  iron_key: { name: iron key, portable: true, value: 8 }
+  matches: { name: box of matches, portable: true, value: 2 }
+
+shopkeeper:
+  id: marlo
+  room: shop
+  personality: cheerful and chatty; refuses discounts kindly
+  stock: { iron_key: 4, matches: 2 }
+  buys_at: half price, rounded down
+
+start: { room: cellar, health: 10, coins: 5, inventory: [] }
+
+win:
+  room: lantern_room
+  requires: { flag: beacon_lit }
