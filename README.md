@@ -5,6 +5,21 @@ SQLite, and plain HTML/CSS/JavaScript. A local OpenAI-compatible model can
 parse and narrate; deterministic Python code alone decides whether actions
 change game state. `MOCK_LLM=1` runs the full game without a model.
 
+
+DEMO LINK: https://drive.google.com/file/d/1XhbvG82RWzgmquS3kVPuRo7AKN4YzRyw/view?usp=sharing
+
+
+SCREENSHOTS:
+
+<img width="1919" height="939" alt="Screenshot 2026-12-01 102413" src="https://github.com/user-attachments/assets/fa41ceeb-3d3a-4607-a0bf-da6c40a40679" />
+<img width="1919" height="944" alt="Screenshot 2026-12-01 102348" src="https://github.com/user-attachments/assets/72cb9022-4e2e-4a55-bdad-9646dfb684d8" />
+
+
+ARCHITECTURE DIGRAM:
+
+<img width="1536" height="1024" alt="Pastel AI Game System Flowchart" src="https://github.com/user-attachments/assets/d342b552-117c-4b80-8368-447acf438ee5" />
+
+
 ## Quick start (Windows PowerShell)
 
 From the project directory:
@@ -20,22 +35,6 @@ python -m app.run
 Open `http://127.0.0.1:8000`. Mock mode runs the complete game offline and is
 the recommended way to record a predictable demo. If PowerShell blocks
 activation, run commands with `.venv\Scripts\python.exe` instead.
-
-## Architecture
-
-```text
-Browser (static HTML/CSS/JS)
-             |
-             v
-       FastAPI endpoints -------- SQLite session/save store
-          |          |
-          v          v
-     Parser/LLM   Rule engine ---- world.yaml
-          |          |
-          +----> Narrator / Marlo
-                      |
-                 JSONL turn log
-```
 
 The parser proposes actions, while the engine validates and applies them in
 order. It stops at the first invalid action. Model failures leave the stored
