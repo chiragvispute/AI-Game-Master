@@ -36,6 +36,7 @@ rooms:
     name: Windy Stair
     description: The high stair sways gently in the wind.
     exits: { down: hall, up: lantern_room }
+    locked: { down: iron_key }
     items: []
     health_drain: 1
   lantern_room:
@@ -48,7 +49,7 @@ items:
   oil_lamp: { name: oil lamp, portable: true, value: 3 }
   rope: { name: coil of rope, portable: true, value: 4 }
   coinpurse: { name: old coin purse, portable: true, value: 6 }
-  bread: { name: oat bread, portable: true, value: 2 }
+  bread: { name: oat bread, portable: true, value: 2, use: { type: heal, amount: 2 } }
   brass_key: { name: brass key, portable: true, value: 1 }
   old_clock: { name: tall grandfather clock, portable: false, value: 0 }
   brass_lantern: { name: brass lantern, portable: true, value: 5 }
@@ -56,7 +57,7 @@ items:
   old_map: { name: old map, portable: true, value: 3 }
   travel_journal: { name: travel journal, portable: true, value: 4 }
   iron_key: { name: iron key, portable: true, value: 8 }
-  matches: { name: box of matches, portable: true, value: 2 }
+  matches: { name: box of matches, portable: true, value: 2, use: { type: set_flag, flag: beacon_lit, room: lantern_room } }
 
 shopkeeper:
   id: marlo
