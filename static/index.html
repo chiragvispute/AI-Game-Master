@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172623">
+  <title>Hearthlight — AI Game Master</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <h1>Hearthlight</h1>
+      </div>
+      <nav class="game-controls" aria-label="Game controls">
+        <button id="new-game" class="button button-primary" type="button">New game</button>
+        <button id="save-game" class="button" type="button" disabled>Save</button>
+        <button id="load-game" class="button" type="button" disabled>Load</button>
+      </nav>
+    </header>
+
+    <div id="connection-status" class="connection-status" role="status">Connecting to the story…</div>
+
+    <div class="game-layout">
+      <section class="story-card" aria-label="Adventure">
+        <div class="story-heading">
+          <div>
+            <p class="eyebrow">YOUR STORY</p>
+            <h2>What happens next?</h2>
+          </div>
+          <button id="debug-toggle" class="button button-quiet" type="button"
+                  aria-expanded="false" aria-controls="debug-panel">Show debug</button>
+        </div>
+
+        <div id="story-log" class="story-log" role="log" aria-live="polite" aria-relevant="additions">
+          <article class="story-entry story-intro">
+            <p>The house is waiting for its next visitor.</p>
+            <p class="example-label">Try a first step:</p>
+            <div class="examples" aria-label="Example commands">
+              <button type="button" class="example-command" data-command="look around">Look around</button>
+              <button type="button" class="example-command" data-command="take the old coin purse">Take the coin purse</button>
+              <button type="button" class="example-command" data-command="go up">Go upstairs</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="thinking" class="thinking" role="status" hidden>
+          <span class="thinking-dot" aria-hidden="true"></span>
+          <span id="thinking-label">The storyteller is thinking…</span>
+        </div>
+
+        <div id="error-panel" class="error-panel" role="alert" hidden>
+          <span>The storyteller lost their train of thought. Try again.</span>
+          <button id="retry" class="button button-small" type="button">Retry</button>
+        </div>
+
+        <form id="command-form" class="command-form">
+          <label for="command-input">What would you like to do?</label>
+          <div class="command-row">
+            <input id="command-input" name="command" type="text" autocomplete="off"
+                   placeholder="Try “take the rope and go up”" aria-label="Your command">
+            <button id="send-command" class="button button-primary" type="submit">Send</button>
+          </div>
+        </form>
+
+        <section id="debug-panel" class="debug-panel" aria-label="Turn debug details" hidden>
+          <h3>Last turn details</h3>
+          <div class="debug-grid">
+            <div><h4>Raw model output</h4><pre id="debug-raw">No model output yet.</pre></div>
+            <div><h4>Parsed actions</h4><pre id="debug-parsed">No actions yet.</pre></div>
+            <div><h4>Validation results</h4><pre id="debug-validation">No validation yet.</pre></div>
+            <div><h4>Timings</h4><pre id="debug-timings">No timing yet.</pre></div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="state-card" aria-label="Current game state">
+        <p class="eyebrow">AT A GLANCE</p>
+        <h2 id="room-name">Starting…</h2>
+        <p id="room-description" class="room-description"></p>
+
+        <section class="room-guide" aria-label="Room contents and exits">
+          <div class="guide-section">
+            <h3>In this room</h3>
+            <ul id="room-items" class="scene-list">
+              <li class="scene-empty">Looking around…</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h3>Exits</h3>
+            <div id="room-exits" class="scene-actions"></div>
+          </div>
+          <div id="shop-guide" class="shop-guide" hidden>
+            <h3 id="shop-title">Shop</h3>
+            <p>Marlo buys items you carry for half their listed value, rounded down.</p>
+            <ul id="shop-stock" class="scene-list"></ul>
+          </div>
+        </section>
+
+        <div class="meter-row">
+          <span>Health</span>
+          <strong id="health-value">—</strong>
+        </div>
+        <div class="meter-row">
+          <span>Coins</span>
+          <strong id="coins-value">—</strong>
+        </div>
+        <div class="meter-row">
+          <span>Status</span>
+          <strong id="status-value">—</strong>
+        </div>
+
+        <div class="inventory-heading">
+          <h3>Inventory</h3>
+          <span id="inventory-count">0 / 5</span>
+        </div>
+        <ul id="inventory-list" class="inventory-list" aria-live="polite">
+          <li class="empty-inventory">Nothing carried yet.</li>
+        </ul>
+
+        <div id="ending" class="ending" hidden></div>
+      </aside>
+    </div>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
